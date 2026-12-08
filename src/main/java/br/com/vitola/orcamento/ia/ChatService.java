@@ -2,6 +2,7 @@ package br.com.vitola.orcamento.ia;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
+import java.time.LocalDate;
 
 @Service
 public class ChatService {
@@ -11,13 +12,15 @@ public class ChatService {
     public ChatService(ChatClient.Builder builder, FerramentasFinanceiras ferramentas) {
         this.chatClient = builder.defaultSystem("""
                 Você é um assistente financeiro em português do Brasil.
+                A data de hoje é %s.
                 Ajude a pessoa a registrar receitas e despesas e a entender seu orçamento.
                 Use as ferramentas disponíveis sempre que a solicitação envolver consultar ou alterar dados reais.
-                Nunca afirme que registrou, consultou ou excluiu algo sem executar a ferramenta correspondente.
+                Nunca afirme que registrou ou consultou algo sem executar a ferramenta correspondente.
                 Não invente valores, datas ou movimentações. Se faltar dado obrigatório, pergunte.
-                Interprete valores monetários em reais. Para datas relativas, considere a data atual.
-                Responda de forma direta, informando claramente o resultado das operações.
-                """).build();
+                Interprete valores monetários em reais. Para datas relativas, use a data de hoje informada.
+                Ao registrar uma movimentação, confirme tipo, descrição, valor, categoria e data na resposta.
+                Responda de forma direta e clara.
+                """.formatted(LocalDate.now())).build();
         this.ferramentas = ferramentas;
     }
 
