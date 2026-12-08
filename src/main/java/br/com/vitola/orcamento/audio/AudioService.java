@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.vosk.Model;
 import org.vosk.Recognizer;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import javax.sound.sampled.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -14,9 +14,9 @@ import java.util.Map;
 @Service
 public class AudioService {
     private final AudioProperties properties;
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
 
-    public AudioService(AudioProperties properties, ObjectMapper mapper) {
+    public AudioService(AudioProperties properties, JsonMapper mapper) {
         this.properties = properties;
         this.mapper = mapper;
     }
