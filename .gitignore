@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Dados locais e modelos de IA/voz
+/data/
+/models/
+*.onnx
+*.onnx.json
