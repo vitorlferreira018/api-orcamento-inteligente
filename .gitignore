@@ -37,3 +37,8 @@ build/
 /models/
 *.onnx
 *.onnx.json
+
+# Arquivos de áudio pessoais/de teste
+*.wav
+*.wmv
+*.m4a
