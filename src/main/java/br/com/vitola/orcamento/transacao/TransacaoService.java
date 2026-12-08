@@ -73,7 +73,7 @@ public class TransacaoService {
             throw new IllegalArgumentException("A descrição é obrigatória e deve ter até 120 caracteres.");
         }
         if (request.valor() == null || request.valor().compareTo(BigDecimal.ZERO) <= 0
-                || request.valor().scale() > 2 || request.valor().precision() > 14) {
+                || request.valor().scale() > 2 || request.valor().precision() - request.valor().scale() > 12) {
             throw new IllegalArgumentException("O valor deve ser positivo e ter no máximo duas casas decimais.");
         }
         if (request.tipo() == null) throw new IllegalArgumentException("O tipo deve ser RECEITA ou DESPESA.");
