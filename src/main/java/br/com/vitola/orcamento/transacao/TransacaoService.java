@@ -16,6 +16,7 @@ public class TransacaoService {
     }
 
     public TransacaoResponse criar(TransacaoRequest request) {
+        validar(request);
         Transacao t = new Transacao(request.descricao().trim(), request.valor(), request.tipo(),
                 request.categoria().trim(), request.data());
         return TransacaoResponse.from(repository.save(t));
@@ -33,6 +34,7 @@ public class TransacaoService {
     }
 
     public TransacaoResponse atualizar(Long id, TransacaoRequest request) {
+        validar(request);
         Transacao t = repository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Transação " + id + " não encontrada."));
         t.atualizar(request.descricao().trim(), request.valor(), request.tipo(),
@@ -63,6 +65,22 @@ public class TransacaoService {
     public ResumoFinanceiro resumoAtual() {
         LocalDate hoje = LocalDate.now();
         return resumo(hoje.withDayOfMonth(1), hoje);
+    }
+
+    private void validar(TransacaoRequest request) {
+        if (request == null || request.descricao() == null || request.descricao().isBlank()
+                || request.descricao().length() > 120) {
+            throw new IllegalArgumentException("A descrição é obrigatória e deve ter até 120 caracteres.");
+        }
+        if (request.valor() == null || request.valor().compareTo(BigDecimal.ZERO) <= 0
+                || request.valor().scale() > 2 || request.valor().precision() > 14) {
+            throw new IllegalArgumentException("O valor deve ser positivo e ter no máximo duas casas decimais.");
+        }
+        if (request.tipo() == null) throw new IllegalArgumentException("O tipo deve ser RECEITA ou DESPESA.");
+        if (request.categoria() == null || request.categoria().isBlank() || request.categoria().length() > 80) {
+            throw new IllegalArgumentException("A categoria é obrigatória e deve ter até 80 caracteres.");
+        }
+        if (request.data() == null) throw new IllegalArgumentException("A data da movimentação é obrigatória.");
     }
 
     private BigDecimal somar(List<Transacao> itens, TipoTransacao tipo) {
