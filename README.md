@@ -27,9 +27,12 @@ Fluxo de voz: WAV recebido → transcrição Vosk → interpretação pelo ChatC
 ### 1. Ollama
 
 ```bash
-ollama pull qwen2.5:3b
-ollama serve
+docker compose up -d
+# aguarde o container iniciar
+docker exec -it orcamento-ollama ollama pull qwen2.5:3b
 ```
+
+Também é possível instalar e executar o Ollama diretamente no sistema com `ollama pull qwen2.5:3b` e `ollama serve`.
 
 Se o Ollama estiver em outro endereço, defina `OLLAMA_BASE_URL`. Para trocar o modelo, defina `OLLAMA_MODEL`.
 
